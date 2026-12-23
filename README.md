@@ -13,7 +13,7 @@ from them (`build/gen/`, `n3ds/out/`, every `.3dsx`) holds the game's code: keep
 
 ## What you need
 
-- A New 3DS, New 3DS XL or New 2DS XL with custom firmware and the Homebrew Launcher. The original 3DS is too slow.
+- A New 3DS, New 3DS XL or New 2DS XL with custom firmware and the Homebrew Launcher. It hasn't been tested on an original 3DS.
 - `/3ds/dspfirm.cdc` on the SD card (dumped with DSP1), for sound.
 - Your own MAME ROM sets (`chasehq.zip`, `nightstr.zip` or `sci.zip`).
 - To build: [devkitPro](https://devkitpro.org) with a modern devkitARM (GCC 13 or later), libctru, citro3d and picasso,
