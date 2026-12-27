@@ -6,10 +6,16 @@ sound Z80 runs on its own small interpreter with ymfm for the YM2610, and the pi
 (citro3d): the two tile layers and the text layer as textured quads, the road one texture row a line, each
 sprite one quad. Sound is mixed on the second CPU core. New 3DS only.
 
-**Holds no game data.** You need your own MAME sets `chasehq.zip`, `nightstr.zip`, `sci.zip`. Everything built
-from them (`build/gen/`, `n3ds/out/`, every `.3dsx`) holds the game's code: keep it to yourself. See `NOTICE.md`.
+**Holds no game code.** You need your own MAME sets `chasehq.zip`, `nightstr.zip`, `sci.zip`. The translated build
+(`build/gen/`, and every `.3dsx` built with it) holds the game's code: keep it to yourself. See `NOTICE.md`.
 
-**Work in progress.** It runs on my New 3DS, but no game has been played from start to finish there.
+**Download (Chase H.Q.):** the [Releases page](https://github.com/KClough/taito-z-3ds/releases) has `ChaseHQ.cia`
+(HOME menu, install with FBI) and `ChaseHQ.3dsx` (Homebrew Launcher). GitHub builds both with `INTERP=1`: the 68000s
+run in the Musashi interpreter instead of translated code, so the files hold none of the game's code and work
+with your own `chasehq.zip` at `/3ds/taitoz/chasehq.zip`. Night Striker and S.C.I. have no download yet.
+
+**Work in progress.** It runs on my New 3DS, but no game has been played from start to finish there. The
+interpreter build of Chase H.Q. runs well on my New 3DS too.
 
 ## What you need
 
@@ -60,7 +66,12 @@ python3 tools/recomp68k.py <game> build/gen/<game>
 
 ```
 n3ds/build.sh <game>          # -> n3ds/out/<game>.3dsx (makes the translated code first if missing)
+INTERP=1 n3ds/build.sh <game> # -> n3ds/out/<game>-interp.3dsx: no ROM needed, no game code inside
+CHECK=1 ...                   # null and misaligned accesses trap (Azahar allows both, the console does not)
+cia/build.sh chasehq          # n3ds/out/chasehq-interp.elf -> chasehq.cia (needs makerom)
 ```
+
+`.github/workflows/3ds.yml` builds the Chase H.Q. `.3dsx` and `.cia` on every push and publishes them for a `v*` tag.
 
 On the SD card: `/3ds/<game>.3dsx`, and the ROM set at `/3ds/taitoz/<game>.zip`.
 
@@ -76,6 +87,7 @@ On the SD card: `/3ds/<game>.3dsx`, and the ROM set at `/3ds/taitoz/<game>.zip`.
 - **3DS vs Mac**: same pictures except the sprites' zoom sampling (the GPU scales each sprite as one quad).
 - **Speed in Azahar** at 160 % CPU clock (the yardstick the Lucky & Wild port used for the console):
   Chase H.Q. 110–129 %, Night Striker 101–126 %, S.C.I. ~97–104 %, stereo on a little less.
+  With `INTERP=1` and stereo on: Chase H.Q. 111–132 %, S.C.I. ~108 %, Night Striker 91–96 % (too slow).
   `bench/run-azahar.sh <tag> <game> "play prof frames 3000"` (`CLOCK=160` before it) writes
   `<game>-log.txt` with the time of each part.
 
