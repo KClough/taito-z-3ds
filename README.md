@@ -16,7 +16,7 @@ files hold none of the game's code and work with your own `chasehq.zip` or `sci.
 Night Striker is too slow that way and has no download.
 
 **Work in progress.** It runs on my New 3DS, but no game has been played from start to finish there. The
-interpreter build of Chase H.Q. runs well on my New 3DS too; S.C.I.: UPDATE AFTER THE CONSOLE TEST.
+interpreter build of Chase H.Q. and the S.C.I. CIA run well on my New 3DS too.
 
 ## What you need
 

@@ -13,4 +13,4 @@ Controls: Circle Pad steers, A gas, B brake, L gear, R turbo; X/Y turbo in Chase
 
 New in v0.2.0: S.C.I. Chase H.Q. has not changed since v0.1.0.
 
-What has been tested: Chase H.Q. on my New 3DS (v0.1.0). S.C.I.: UPDATE AFTER THE CONSOLE TEST. Neither game has been played from start to finish. One player only.
+What has been tested: Chase H.Q. (v0.1.0) and the S.C.I. CIA from this release, on my New 3DS. Neither game has been played from start to finish. One player only.
