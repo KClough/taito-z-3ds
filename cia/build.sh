@@ -3,6 +3,6 @@
 # Build the ELF first with INTERP=1 n3ds/build.sh <game>. Needs makerom (github.com/3DSGuy/Project_CTR): MAKEROM=<path> if it is not on the PATH.
 set -euo pipefail
 G="${1:-chasehq}"; cd "$(dirname "$0")/.."
-case $G in chasehq) TID=000400000F7E1400;; *) echo "no CIA set up for $G"; exit 1;; esac
+case $G in chasehq) TID=000400000F7E1400;; sci) TID=000400000F7E1600;; *) echo "no CIA set up for $G"; exit 1;; esac
 "${MAKEROM:-makerom}" -f cia -o $G.cia -elf n3ds/out/$G-interp.elf -rsf cia/$G/$G.rsf -icon cia/$G/icon.smdh -banner cia/$G/banner.bnr -exefslogo -target t
 perl cia/check.pl $G.cia cia/$G/banner.bnr cia/$G/icon.smdh $TID

@@ -9,13 +9,14 @@ sprite one quad. Sound is mixed on the second CPU core. New 3DS only.
 **Holds no game code.** You need your own MAME sets `chasehq.zip`, `nightstr.zip`, `sci.zip`. The translated build
 (`build/gen/`, and every `.3dsx` built with it) holds the game's code: keep it to yourself. See `NOTICE.md`.
 
-**Download (Chase H.Q.):** the [Releases page](https://github.com/KClough/taito-z-3ds/releases) has `ChaseHQ.cia`
-(HOME menu, install with FBI) and `ChaseHQ.3dsx` (Homebrew Launcher). GitHub builds both with `INTERP=1`: the 68000s
-run in the Musashi interpreter instead of translated code, so the files hold none of the game's code and work
-with your own `chasehq.zip` at `/3ds/taitoz/chasehq.zip`. Night Striker and S.C.I. have no download yet.
+**Download (Chase H.Q. and S.C.I.):** the [Releases page](https://github.com/KClough/taito-z-3ds/releases) has
+`ChaseHQ.cia` and `SCI.cia` (HOME menu, install with FBI) and `ChaseHQ.3dsx` and `SCI.3dsx` (Homebrew Launcher).
+GitHub builds them with `INTERP=1`: the 68000s run in the Musashi interpreter instead of translated code, so the
+files hold none of the game's code and work with your own `chasehq.zip` or `sci.zip` in `/3ds/taitoz/`.
+Night Striker is too slow that way and has no download.
 
 **Work in progress.** It runs on my New 3DS, but no game has been played from start to finish there. The
-interpreter build of Chase H.Q. runs well on my New 3DS too.
+interpreter build of Chase H.Q. runs well on my New 3DS too; S.C.I.: UPDATE AFTER THE CONSOLE TEST.
 
 ## What you need
 
@@ -68,10 +69,10 @@ python3 tools/recomp68k.py <game> build/gen/<game>
 n3ds/build.sh <game>          # -> n3ds/out/<game>.3dsx (makes the translated code first if missing)
 INTERP=1 n3ds/build.sh <game> # -> n3ds/out/<game>-interp.3dsx: no ROM needed, no game code inside
 CHECK=1 ...                   # null and misaligned accesses trap (Azahar allows both, the console does not)
-cia/build.sh chasehq          # n3ds/out/chasehq-interp.elf -> chasehq.cia (needs makerom)
+cia/build.sh <chasehq|sci>     # n3ds/out/<game>-interp.elf -> <game>.cia (needs makerom)
 ```
 
-`.github/workflows/3ds.yml` builds the Chase H.Q. `.3dsx` and `.cia` on every push and publishes them for a `v*` tag.
+`.github/workflows/3ds.yml` builds the Chase H.Q. and S.C.I. `.3dsx` and `.cia` files on every push and publishes them for a `v*` tag.
 
 On the SD card: `/3ds/<game>.3dsx`, and the ROM set at `/3ds/taitoz/<game>.zip`.
 
